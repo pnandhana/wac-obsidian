@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="la">
+<head>
+<meta charset="utf-8">
+<title>Lorem, adipiscing.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath fill='%233b5bd9' d='M0 0h1v1H0z'/%3E%3Cpath fill='%23f5c518' d='M1 0h1v1H1z'/%3E%3Cpath fill='%23e0492a' d='M0 1h1v1H0z'/%3E%3Cpath fill='%231c2541' d='M1 1h1v1H1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --paper:#fff; --ink:#0a0a0a; --body:#2a2a2a; --muted:#767676;
+  --navy:#1c2541; --blue:#3b5bd9; --yellow:#f5c518; --red:#e0492a; --neon:#d8ff00; --violet:#6c4cf1;
+  --line:rgba(10,10,10,.12);
+  --u:14px;               /* spacing unit */
+  --gutter:56px; --maxw:1176px;
+  --sans:"Host Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  --h2:clamp(26px,3.4vw,46px); --copy:clamp(15px,1.15vw,18px);
+  --out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overscroll-behavior:none}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,p,ul{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.mono{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+h2{font-size:var(--h2);line-height:1.06;letter-spacing:-.02em;font-weight:400}
+
+/* stepped pixel corners: --p is the corner size, cut in two steps */
+.px{--h:calc(var(--p)/2);clip-path:polygon(
+  var(--p) 0,calc(100% - var(--p)) 0,calc(100% - var(--p)) var(--h),calc(100% - var(--h)) var(--h),calc(100% - var(--h)) var(--p),100% var(--p),
+  100% calc(100% - var(--p)),calc(100% - var(--h)) calc(100% - var(--p)),calc(100% - var(--h)) calc(100% - var(--h)),calc(100% - var(--p)) calc(100% - var(--h)),calc(100% - var(--p)) 100%,
+  var(--p) 100%,var(--p) calc(100% - var(--h)),var(--h) calc(100% - var(--h)),var(--h) calc(100% - var(--p)),0 calc(100% - var(--p)),
+  0 var(--p),var(--h) var(--p),var(--h) var(--h),var(--p) var(--h))}
+
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:2}
+
+/* ---------- header ---------- */
+.hero{min-height:100vh}
+.bar{position:relative;background:var(--paper);padding:0 var(--gutter)}
+.bar::after{content:"";position:absolute;inset:auto 0 -1px;height:1px;background:var(--line);transform-origin:left;animation:growX .9s var(--out) .5s both}
+.bar .grid{max-width:var(--maxw);margin:0 auto;padding:calc(var(--u)*2) 0 calc(var(--u)*2 + 2px);display:grid;gap:calc(var(--u)*3)}
+.bar h1{font-weight:400;text-transform:uppercase;font-size:clamp(32px,5.2vw,82px);line-height:.92;letter-spacing:-.035em}
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln>span{display:block}
+.bar .ln>span{animation:rise .95s steps(6) var(--d,.1s) both}
+.side{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*2)}
+.desc{text-transform:uppercase;font-size:clamp(13px,1.45vw,20px);line-height:1.18;letter-spacing:-.01em}
+.desc .ln>span{text-align:justify;text-align-last:justify}
+.foot{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;perspective:900px}
+.mark{flex:none;width:34px;margin-top:2px;animation:fadeUp .9s steps(6) .78s both}
+.mark svg{display:block;width:100%}
+.mark svg:hover,.mark.spin svg{animation:spin .9s steps(18)}
+.tag{font-size:13px;line-height:1.45;max-width:34ch;text-align:right;animation:fadeUp .9s steps(6) .58s both}
+@keyframes rise{from{transform:translateY(115%)}}
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes growY{from{transform:scaleY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes spin{to{transform:rotateY(360deg)}}
+@media(min-width:900px){
+  .bar .grid{grid-template-columns:1.6fr 1fr}
+  .side{padding-left:calc(var(--u)*3)}
+  .side::before{content:"";position:absolute;left:0;top:calc(var(--u)*-2);bottom:calc(var(--u)*-2);width:1px;background:var(--line);transform-origin:top;animation:growY .85s var(--out) .42s both}
+}
+.toplink{position:fixed;top:0;right:0;z-index:60;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;background:var(--paper);font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;border:solid #fafafa;border-width:0 0 1px 1px;transform:translateY(-100%);visibility:hidden;transition:transform .4s var(--out),border-color .2s,visibility 0s .4s}
+.toplink.show{transform:none;visibility:visible;transition-delay:0s}
+.toplink:hover{border-color:var(--ink)}
+.toplink svg{width:14px;height:14px}
+
+/* ---------- intro + editorial ---------- */
+.intro{margin-top:-24vh;padding:calc(var(--u)*7) var(--gutter) 0}
+.lead{font-size:var(--h2);line-height:1.06;letter-spacing:-.02em}
+.js .lead{opacity:0}.js .lead.ready{opacity:1}
+.lead .ln>span{transform:translateY(115%);transition:transform .85s steps(6)}
+.lead.in .ln>span{transform:none}
+.ed{padding:calc(var(--u)*9) var(--gutter)}
+.ed .wrap{display:grid;gap:calc(var(--u)*2)}
+.ed h2{max-width:16ch}
+.ed .mono.kick{margin-top:14px}
+.ed .txt>p{font-size:var(--copy);line-height:1.62;color:var(--body);text-align:justify;text-align-last:left}
+.ed .txt>p+p{margin-top:1.05em}
+.ed strong,.ed b{font-weight:500;color:var(--ink)}
+.ed .small{font-size:14px!important;color:var(--muted)!important}
+#protocol{padding-bottom:35px}
+@media(min-width:860px){.ed .wrap{grid-template-columns:.82fr 1.18fr;column-gap:calc(var(--u)*6);align-items:start}}
+.two{display:grid;gap:calc(var(--u)*2);margin:calc(var(--u)*3.5) 0;text-align:center}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.two>div{position:relative}
+.two p{font-size:14px;color:var(--body);text-wrap:balance}
+.two .mono{margin-bottom:7px;font-size:10px;color:var(--muted)}
+.face{display:block;width:128px;height:128px;margin:2px auto 18px;transform-origin:50% 58%;transition:transform .3s}
+.face.jump{animation:jump .62s cubic-bezier(.3,1.5,.5,1)}
+.face.shy{transform:scale(.93) translateY(3px)}
+.heart{position:absolute;z-index:6;top:6px;width:24px;pointer-events:none;animation:heart 1s ease-out forwards}
+@keyframes jump{28%{transform:translateY(-18px)}52%{transform:none}68%{transform:translateY(-7px)}}
+@keyframes heart{0%{opacity:0;transform:translate(-50%,0) scale(.5)}14%{opacity:1}100%{opacity:0;transform:translate(-50%,-72px) scale(1.1)}}
+.pts{list-style:none;padding:0;margin:calc(var(--u)*2) 0;border-bottom:1px solid var(--line)}
+.pts li{display:grid;grid-template-columns:auto 1fr;gap:var(--u);align-items:baseline;padding:var(--u) 0;border-top:1px solid var(--line);font-size:15px;color:var(--body)}
+
+/* ---------- buttons ---------- */
+.btn{--p:10px;position:relative;display:inline-flex;align-items:center;justify-content:center;padding:16px 36px;border:0;background:var(--ink);color:#fff;font-size:clamp(15px,1.2vw,18px);font-weight:500;letter-spacing:-.01em;cursor:pointer;transition:background .2s}
+.btn:hover,.btn:focus-visible{background:var(--blue)}
+.btn canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.btn .lbl{position:relative;display:inline-flex;align-items:center;gap:9px}
+.ed .btn{margin-top:calc(var(--u)*1.5)}
+
+/* ---------- carousels ---------- */
+.caro{padding:calc(var(--u)*7) var(--gutter)}
+.caro .head{max-width:var(--maxw);margin:0 auto calc(var(--u)*2)}
+.caro .head h2{max-width:18ch}
+.caro .head p{max-width:62ch;margin-top:21px;color:var(--body);font-size:var(--copy);line-height:1.62}
+.rail{position:relative;overflow:hidden;margin:0 calc(var(--gutter)*-1);padding:calc(var(--u)*3) 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.rail.drag,.rail.drag *{cursor:grabbing!important}
+.track{display:flex;gap:28px;width:max-content;padding:0 max(var(--gutter),calc((100vw - var(--maxw))/2));will-change:transform}
+.slide{flex:none;width:min(90vw,420px);display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:26px;-webkit-user-drag:none}
+.slide:focus-visible{outline-offset:-2px}
+.media{position:relative;width:100%;height:350px;overflow:hidden;background:var(--ink)}
+.media canvas{display:block;width:100%;height:100%}
+.slide h3{margin:20px 0 0;font-size:clamp(22px,2.2vw,30px);line-height:1.5;font-weight:500;letter-spacing:-.02em}
+.slide .d{margin:9px 26px 0;max-width:32ch;font-size:14.5px;color:var(--body)}
+.shade,.cue{position:absolute;inset:auto 0 0;pointer-events:none;display:none}
+.shade{height:56px;background:linear-gradient(to top,rgba(10,10,10,.8) 25%,rgba(10,10,10,.52) 25% 50%,rgba(10,10,10,.28) 50% 75%,rgba(10,10,10,.1) 75%);transform:translateY(100%);transition:transform .5s steps(4)}
+.cue{bottom:16px;overflow:hidden;color:#fff;font-size:13px;line-height:1.3;font-weight:500}
+.cue span{display:inline-block;transform:translateY(130%);transition:transform .5s steps(5)}
+.slide:is(:hover,:focus-visible) :is(.shade,.cue span){transform:none}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:14px 22px 0}
+.tags span{--p:6px;padding:7px 13px;font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--c)}
+.tags .dk{color:var(--ink)}
+.arrow{--p:10px;position:absolute;top:calc(var(--u)*3 + 175px);z-index:6;width:42px;height:42px;margin-top:-21px;padding:0;border:0;background:var(--ink);color:#fff;display:none;place-items:center;cursor:pointer;transition:background .2s,opacity .25s}
+.arrow:hover,.arrow:focus-visible{background:var(--blue)}
+.arrow[disabled]{opacity:0;pointer-events:none}
+.arrow svg{width:18px;height:18px}
+.arrow.prev{left:16px}.arrow.next{right:16px}
+@media(hover:hover) and (pointer:fine){.arrow{display:grid}.shade,.cue{display:block}.slide{cursor:pointer}}
+
+/* ---------- flow diagrams ---------- */
+.proc{padding:calc(var(--u)*7) var(--gutter)}
+#parts{padding-top:var(--u)}
+.proc .pd{margin-top:28px;max-width:46ch;font-size:var(--copy);line-height:1.62;color:var(--body)}
+.proc .top{margin-bottom:calc(var(--u)*3)}
+.flow{aspect-ratio:3/1;margin-bottom:clamp(14px,2.4vh,26px)}
+.flow canvas{display:block;width:100%;height:100%}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:840px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{position:relative;transition:opacity .3s}
+.step .hd{display:flex;align-items:center;gap:9px;margin-bottom:13px;font-size:15px;line-height:1.25;font-weight:500}
+.step .no{--p:6px;display:grid;place-items:center;width:22px;height:22px;background:var(--navy);color:#fff;font:9px var(--mono)}
+.step p{font-size:13.5px;color:var(--body)}
+.step i{display:none}
+@media(hover:hover){
+  .step{padding-bottom:17px;cursor:none}
+  .steps:hover .step{opacity:.45}.steps .step:hover{opacity:1}
+  .step i{display:block;position:absolute;inset:auto 0 0;height:8px;opacity:0;transition:opacity .25s steps(3);background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 9px)}
+  .step:hover i{opacity:1}
+  .step i::after{content:"";position:absolute;inset:0 auto 0 0;width:62px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,#fff 8px 9px);transform:translateX(var(--lx,0))}
+}
+
+/* ---------- contact + footer ---------- */
+.cta{padding:calc(var(--u)*12) var(--gutter);text-align:center}
+.cta p{margin:30px auto 0;max-width:46ch;font-size:clamp(15px,1.2vw,19px);line-height:1.6;color:var(--muted);text-wrap:balance}
+.cta .btn{margin-top:38px}
+.cta p.near{margin-top:16px}
+.cta p a{color:var(--ink);padding-bottom:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px) left bottom/0 3px no-repeat;transition:background-size .45s var(--out)}
+.cta p a:hover{background-size:100% 3px}
+footer{--open:min(52vh,390px);height:calc(var(--u)*9);overflow:hidden;cursor:pointer;transition:height .55s var(--out)}
+footer.playing{height:var(--open);cursor:default}
+#blocks{position:absolute;left:0;bottom:0;width:100%;height:calc(var(--u)*9);pointer-events:none}
+.playing #blocks{top:0;bottom:auto;height:var(--open)}
+.play{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%);transition:opacity .35s,transform .35s,background .2s,visibility 0s}
+.playing .play{opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.86);transition-delay:0s,0s,0s,.35s}
+.hud{display:none}.playing .hud{display:block}
+.score{position:absolute;top:18px;left:22px;font:clamp(15px,2vw,22px) var(--mono);letter-spacing:.08em}
+.key{--p:8px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:#f1f1f1;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.key:hover,.key:focus-visible{background:var(--ink);color:#fff}
+.key svg{width:18px;height:18px}
+.pad{position:absolute;right:20px;bottom:20px;display:grid;grid-template-columns:repeat(2,44px);gap:8px}
+.close{position:absolute;top:18px;right:20px;z-index:6}
+.over{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(255,255,255,.88)}
+.isover .over{display:flex}
+.over span.ttl{font-size:clamp(22px,3.2vw,34px);line-height:1;letter-spacing:-.02em}
+
+.js .reveal{transform:translateY(18px);transition:transform .8s steps(6) var(--rd,0s)}
+.js .reveal.in{transform:none}
+
+@media(max-width:720px){
+  .desc .ln>span,.ed .txt>p{text-align:left;text-align-last:left}
+  .foot{flex-direction:column;gap:10px}.tag{text-align:left;max-width:none}
+  .ed{padding-block:calc(var(--u)*5)}.proc,.caro{padding-block:calc(var(--u)*4)}.cta{padding-block:calc(var(--u)*7)}
+  #parts{padding-top:var(--u)}
+}
+@media(max-width:680px){
+  :root{--gutter:28px}
+  footer{--open:min(58vh,460px)}
+  .playing #blocks{height:calc(var(--open) - 88px)}
+  .pad{right:auto;left:50%;transform:translateX(-50%);grid-template-columns:repeat(4,52px)}
+  .pad .key{width:52px;height:52px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal,.lead .ln>span{transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<a class="toplink" id="toplink" href="#" data-placeholder>Lorem ipsum dolor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+<main id="top">
+  <section class="hero" id="hero"><div class="bar"><div class="grid">
+    <h1 data-point><span class="ln"><span>Lorem,</span></span><span class="ln"><span style="--d:.21s">adipiscing.</span></span></h1>
+    <div class="side">
+      <p class="desc"><span class="ln"><span style="--d:.36s">A dolor sit &amp; adipiscing</span></span><span class="ln"><span style="--d:.44s">tempor for magna aliqua</span></span></p>
+      <div class="foot">
+        <span class="mark" id="mark"><svg viewBox="0 0 6 4" shape-rendering="crispEdges" role="img" aria-label="Lorem"><path d="M0 0h1v3h3v1H0zM2 0h1v1H2zM4 0h1v1H4zM3 1h1v1H3zM5 1h1v1H5zM5 3h1v1H5z"/></svg></span>
+        <p class="tag">Sed-eiusmod tempor, incididunt, ut labore et dolore, magna aliqua enim ad.</p>
+      </div>
+    </div>
+  </div></div></section>
+
+  <section class="intro"><div class="wrap"><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam:</p></div></section>
+
+  <section class="caro" id="work"><div class="rail" data-rail role="group" aria-label="Lorem ipsum work"><div class="track">
+      <a class="slide" href="#" data-placeholder draggable="false">
+        <div class="media"><canvas data-art="0" aria-hidden="true"></canvas><span class="shade"></span><span class="cue"><span>Dolor sit amet</span></span></div>
+        <h3>Lorem Ipsum 3</h3><p class="d">Dolor sit amet consectetur adipiscing elit sed do eiusmod.</p>
+      </a>
+      <a class="slide" href="#" data-placeholder draggable="false">
+        <div class="media"><canvas data-art="1" aria-hidden="true"></canvas><span class="shade"></span><span class="cue"><span>Dolor sit amet</span></span></div>
+        <h3>Dolor Sit</h3><p class="d">Tempor incididunt ut labore et dolore magna aliqua enim ad minim.</p>
+      </a>
+      <a class="slide" href="#" data-placeholder draggable="false">
+        <div class="media"><canvas data-art="2" aria-hidden="true"></canvas><span class="shade"></span><span class="cue"><span>Dolor sit amet</span></span></div>
+        <h3>Consectetur</h3><p class="d">Quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
+      </a>
+      <a class="slide" href="#" data-placeholder draggable="false">
+        <div class="media"><canvas data-art="3" aria-hidden="true"></canvas><span class="shade"></span><span class="cue"><span>Dolor sit amet</span></span></div>
+        <h3>Tempor</h3><p class="d">Duis aute irure dolor in reprehenderit in voluptate velit: esse cillum dolore, eu fugiat nulla pariatur excepteur.</p>
+      </a>
+      <a class="slide" href="#" data-placeholder draggable="false">
+        <div class="media"><canvas data-art="4" aria-hidden="true"></canvas><span class="shade"></span><span class="cue"><span>Dolor sit amet</span></span></div>
+        <h3>Magna aliqua</h3><p class="d">Sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      </a>
+      <a class="slide" href="#" data-placeholder draggable="false">
+        <div class="media"><canvas data-art="5" aria-hidden="true"></canvas><span class="shade"></span><span class="cue"><span>Dolor sit amet</span></span></div>
+        <h3>Ut Enim</h3><p class="d">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.</p>
+      </a>
+      <a class="slide" href="#" data-placeholder draggable="false">
+        <div class="media"><canvas data-art="6" aria-hidden="true"></canvas><span class="shade"></span><span class="cue"><span>Dolor sit amet</span></span></div>
+        <h3>Veniam Nostrud</h3><p class="d">Totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto.</p>
+      </a>
+      <a class="slide" href="#" data-placeholder draggable="false">
+        <div class="media"><canvas data-art="7" aria-hidden="true"></canvas><span class="shade"></span><span class="cue"><span>Dolor sit amet</span></span></div>
+        <h3>Laboris</h3><p class="d">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+      </a>
+      <a class="slide" href="#" data-placeholder draggable="false">
+        <div class="media"><canvas data-art="8" aria-hidden="true"></canvas><span class="shade"></span><span class="cue"><span>Dolor sit amet</span></span></div>
+        <h3>Excepteur</h3><p class="d">Neque porro quisquam est qui dolorem ipsum quia dolor sit amet consectetur.</p>
+      </a>
+    </div></div></section>
+
+  <section class="ed" id="origin"><div class="wrap">
+    <div class="reveal"><h2 data-point>Duis aute irure, dolor in voluptate velit.</h2><p class="mono kick">Lorem ipsum dolor</p></div>
+    <div class="txt reveal">
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p class="small">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</p></div>
+  </div></section>
+
+  <section class="ed" id="shift"><div class="wrap">
+    <div class="reveal"><h2 data-point>Nemo enim ipsam quia voluptas sit 10 aspernatur.</h2><p class="mono kick">Quis nostrud</p></div>
+    <div class="txt reveal">
+      <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt.</p>
+      <p>Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis autem vel eum iure reprehenderit qui in ea voluptate.</p>
+      <div class="two">
+        <div><svg class="face" viewBox="0 0 156 156" data-mood="happy" aria-hidden="true"></svg><p class="mono">Lorem ipsum</p><p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum.</p></div>
+        <div><svg class="face" viewBox="0 0 156 156" data-mood="sad" aria-hidden="true"></svg><p class="mono">Dolor sit</p><p>Et harum quidem rerum facilis est et expedita distinctio, nam libero tempore cum soluta nobis.</p></div>
+      </div>
+      <p>Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores.</p></div>
+  </div></section>
+
+  <section class="proc" id="process"><div class="wrap">
+    <div class="top reveal"><h2 data-point="touch">Lorem. Ipsum.<br>Dolor. Amet.</h2><p class="pd">Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae: 60 consequatur, 20 vel illum, 20 dolorem.</p></div>
+    <div class="reveal"><div class="flow"><canvas id="helix" aria-hidden="true"></canvas></div>
+      <div class="steps">
+        <div class="step"><div class="hd"><span class="no px">01</span>Lorem</div><p>Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet.</p><i></i></div>
+        <div class="step"><div class="hd"><span class="no px">02</span>Ipsum</div><p>Itaque earum rerum hic tenetur a sapiente delectus ut aut reiciendis voluptatibus.</p><i></i></div>
+        <div class="step"><div class="hd"><span class="no px">03</span>Dolor</div><p>Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil.</p><i></i></div>
+        <div class="step"><div class="hd"><span class="no px">04</span>Amet</div><p>Omnis voluptas assumenda est, omnis dolor repellendus.</p><i></i></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="ed" id="protocol"><div class="wrap">
+    <div class="reveal"><h2 data-point>Sed ut Perspiciatis Unde.</h2><p class="mono kick">Nisi ut aliquip ex ea</p></div>
+    <div class="txt reveal">
+      <p><strong>Lorem ipsum.</strong> Dolor sit amet consectetur adipiscing elit: sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam quis nostrud. Exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute.</p>
+      <a class="btn px" href="#" data-placeholder>Lorem ipsum dolor</a></div>
+  </div></section>
+
+  <section class="proc" id="parts"><div class="wrap reveal">
+    <div class="flow"><canvas id="stream" aria-hidden="true"></canvas></div>
+    <div class="steps">
+        <div class="step"><div class="hd"><span class="no px">01</span>Lorem Ipsum</div><p>Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia.</p><i></i></div>
+        <div class="step"><div class="hd"><span class="no px">02</span>Dolor</div><p>Deserunt mollit anim id est laborum sed ut perspiciatis unde omnis.</p><i></i></div>
+        <div class="step"><div class="hd"><span class="no px">03</span>Consectetur</div><p>Iste natus error sit voluptatem accusantium doloremque laudantium.</p><i></i></div>
+        <div class="step"><div class="hd"><span class="no px">04</span>Adipiscing Elit</div><p>Totam rem aperiam eaque ipsa quae ab illo inventore.</p><i></i></div>
+      </div>
+  </div></section>
+
+  <section class="ed" id="levels"><div class="wrap">
+    <div class="reveal"><h2 data-point>Ut enim ad minima veniam quis nostrum.</h2><p class="mono kick">Excepteur sint occaecat</p></div>
+    <div class="txt reveal">
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat: duis aute irure dolor in reprehenderit, in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos.</p>
+      <ul class="pts">
+        <li><span class="mono">L1</span><span><b>Lorem.</b> Ipsum dolor sit amet, consectetur adipiscing elit.</span></li>
+        <li><span class="mono">L3</span><span><b>Tempor.</b> Incididunt ut labore et dolore magna aliqua ut enim.</span></li>
+        <li><span class="mono">L5</span><span><b>Veniam.</b> Quis nostrud exercitation ullamco laboris nisi ut aliquip.</span></li>
+      </ul>
+      <p>Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur adipisci velit sed quia non numquam.</p></div>
+  </div></section>
+
+  <section class="caro" id="lab">
+    <div class="head reveal"><h2 data-point="touch">Dolor sit amet elit. Sed tempor magna.</h2><p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi.</p></div>
+    <div class="rail" data-rail role="group" aria-label="Lorem ipsum experiments"><div class="track">
+      <a class="slide" href="#" data-placeholder draggable="false">
+        <div class="media"><canvas data-art="9" aria-hidden="true"></canvas><span class="shade"></span><span class="cue"><span>Consectetur elit</span></span></div>
+        <h3>Lorem Dolor Amet</h3><p class="d">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium.</p><div class="tags"><span class="px" style="--c:var(--red)">Lorem</span><span class="px" style="--c:var(--blue)">Ipsum dolor</span><span class="px" style="--c:var(--ink)">Amet</span></div>
+      </a>
+      <a class="slide" href="#" data-placeholder draggable="false">
+        <div class="media"><canvas data-art="10" aria-hidden="true"></canvas><span class="shade"></span><span class="cue"><span>Consectetur elit</span></span></div>
+        <h3>Very ipsum</h3><p class="d">Et harum quidem rerum facilis est et expedita distinctio.</p><div class="tags"><span class="px" style="--c:var(--red)">Lorem</span><span class="px" style="--c:var(--violet)">Elit</span></div>
+      </a>
+      <a class="slide" href="#" data-placeholder draggable="false">
+        <div class="media"><canvas data-art="11" aria-hidden="true"></canvas><span class="shade"></span><span class="cue"><span>Consectetur elit</span></span></div>
+        <h3>Sed eiusmod</h3><p class="d">Nam libero tempore cum soluta nobis est eligendi optio cumque nihil impedit.</p><div class="tags"><span class="px" style="--c:var(--red)">Lorem</span><span class="px" style="--c:var(--blue)">Ipsum dolor</span><span class="px dk" style="--c:var(--neon)">Consectetur</span></div>
+      </a>
+      <a class="slide" href="#" data-placeholder draggable="false">
+        <div class="media"><canvas data-art="12" aria-hidden="true"></canvas><span class="shade"></span><span class="cue"><span>Consectetur elit</span></span></div>
+        <h3>Ut labore et dolore</h3><p class="d">Temporibus autem quibusdam et aut officiis debitis rerum.</p><div class="tags"><span class="px" style="--c:var(--violet)">Elit</span><span class="px dk" style="--c:var(--yellow)">Tempor</span></div>
+      </a>
+    </div></div>
+  </section>
+
+  <section class="cta" id="contact"><div class="wrap">
+    <a class="btn px" href="mailto:lorem@example.com">Dolor sit amet</a>
+    <p class="reveal" id="meta">Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore. Ut enim ad minim, quis nostrud exercitation, ullamco laboris nisi ut aliquip ex ea commodo consequat duis.</p>
+    <p class="near reveal">Duis aute irure dolor in reprehenderit, voluptate velit esse: 6,600 km cillum.</p>
+    <p class="reveal"><a href="mailto:lorem@example.com">lorem@example.com</a> &middot; Ipsumstrasse 00, 0000 Dolor.</p>
+  </div></section>
+</main>
+<footer id="footer">
+  <canvas id="blocks" aria-hidden="true"></canvas>
+  <button class="btn px play" type="button">Play <canvas id="teaser" aria-hidden="true"></canvas></button>
+  <div class="hud">
+    <div class="score" aria-label="Score">000000</div>
+    <div class="pad">
+      <button class="key px" type="button" data-k="left" aria-label="Move left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button>
+      <button class="key px" type="button" data-k="right" aria-label="Move right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+      <button class="key px" type="button" data-k="rotate" aria-label="Rotate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg></button>
+      <button class="key px" type="button" data-k="drop" aria-label="Drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6 5 5 5-5M7 13l5 5 5-5"/></svg></button>
+    </div>
+    <button class="key px close" type="button" aria-label="Close game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="over"><span class="ttl">Game over</span><button class="btn px again" type="button">Play again</button></div>
+  </div>
+</footer>
+<script>
+(() => {
+'use strict';
+/* ===== shared helpers ===== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const NAVY = '#1c2541', BLUE = '#3b5bd9', YELLOW = '#f5c518', RED = '#e0492a', NEON = '#d8ff00', INK = '#0a0a0a';
+const TAU = Math.PI * 2, CELL = 9, DPR = Math.min(devicePixelRatio || 1, 2);
+const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOUSE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const fract = v => v - Math.floor(v);
+const rnd = n => fract(Math.sin(n * 12.9898) * 43758.5453);
+const rnd2 = (x, y) => fract(Math.sin(x * 127.1 + y * 311.7) * 43758.5453);
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const ramp = (a, b, n = 16) => { const A = rgb(a), B = rgb(b); return Array.from({ length: n + 1 }, (_, i) => `rgb(${A.map((v, k) => Math.round(v + (B[k] - v) * i / n))})`); };
+const fit = (cv, w, h) => { cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR); const c = cv.getContext('2d'); c.setTransform(DPR, 0, 0, DPR, 0, 0); return c; };
+/* runs fn(frameScale, ms) every frame while el is on screen; frameScale is 1 at 60fps */
+function whileVisible(el, fn, margin = '0px') {
+  let on = false, last = 0, raf = 0;
+  const tick = ts => { raf = 0; if (!on) return; const ms = Math.min(50, ts - last || 16); last = ts; fn(ms / 16.67, ms); raf = requestAnimationFrame(tick); };
+  new IntersectionObserver(es => { on = es[es.length - 1].isIntersecting; if (on && !raf) { last = 0; raf = requestAnimationFrame(tick); } }, { rootMargin: margin }).observe(el);
+}
+const SPRITE_HEART = ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...']
+  .flatMap((row, y) => [...row].flatMap((ch, x) => ch === '#' ? [[x, y]] : []));
+
+/* ===== background pixel field: ambient colour in the hero, heat that follows the pointer everywhere ===== */
+(() => {
+  const cv = $('#field'), hero = $('#hero'), meta = $('#meta');
+  const origin = $('#origin'), contact = $('#contact'), footer = $('#footer');
+  const faces = $$('.face').map(el => ({ el, heat: el.dataset.mood === 'sad' ? .56 : 1 }));
+  const heads = $$(MOUSE ? '[data-point]' : '[data-point="touch"]');
+  const SEED = Math.random() * 1000, BRUSH = 10;
+  const COLORS = [NAVY, BLUE, YELLOW, RED, NEON], bins = COLORS.map(() => []);
+  let ctx, W, H, cols, rows, heat, burn;
+  const resize = () => {
+    W = innerWidth; H = innerHeight; ctx = fit(cv, W, H);
+    cols = Math.ceil(W / CELL) + 1; rows = Math.ceil(H / CELL) + 1;
+    heat = new Float32Array(cols * rows); burn = new Float32Array(cols * rows);
+  };
+  resize();
+  let seenW = W;
+  addEventListener('resize', () => { if (MOUSE || innerWidth !== seenW) { seenW = innerWidth; resize(); } });
+
+  /* --- stamping heat --- */
+  const raise = (c, r, v) => { if (c >= 0 && r >= 0 && c < cols && r < rows) { const i = r * cols + c; if (v > heat[i]) heat[i] = v; } };
+  function dab(x, y, amt, size) {
+    const cx = x / CELL, cy = y / CELL, R = Math.ceil(size * 1.6), k = 1 / (.36 * size * size);
+    for (let r = Math.max(0, Math.floor(cy - R)); r <= Math.min(rows - 1, cy + R); r++)
+      for (let c = Math.max(0, Math.floor(cx - R)); c <= Math.min(cols - 1, cx + R); c++) {
+        const g = Math.exp(-((c + .5 - cx) ** 2 + (r + .5 - cy) ** 2) * k);
+        if (g > .02) { const i = r * cols + c; heat[i] = Math.min(1, heat[i] + amt * g); }
+      }
+  }
+  function disc(x, y, R, valueAt) {
+    for (let r = Math.floor((y - R) / CELL); r <= (y + R) / CELL; r++)
+      for (let c = Math.floor((x - R) / CELL); c <= (x + R) / CELL; c++) {
+        const dx = (c + .5) * CELL - x, dy = (r + .5) * CELL - y;
+        if (dx * dx + dy * dy <= R * R) { const v = valueAt(c, r, dx, dy); if (v) raise(c, r, v); }
+      }
+  }
+  function textMask(str, px, h, weight = 400) {
+    const m = document.createElement('canvas'), c = m.getContext('2d'), font = `${weight} ${px}px "Host Grotesk",Helvetica,sans-serif`;
+    c.font = font; const w = Math.max(8, Math.ceil(c.measureText(str).width)); m.width = w; m.height = h;
+    c.font = font; c.textBaseline = 'middle'; c.fillText(str, 0, h / 2);
+    const d = c.getImageData(0, 0, w, h).data; return { w, h, on: (x, y) => d[(y * w + x) * 4 + 3] > 80 };
+  }
+
+  /* --- pointer state --- */
+  const ptr = { x: -1, y: -1, px: -1, py: -1, zone: '', moved: -9 };
+  const zoneOf = el => !el?.closest ? '' : el.closest('#contact,footer') ? 'text' : el.closest('#origin') ? 'heart' : '';
+  let now = 0, t = 0, intro = 0, shake = 0, waves = [], sparks = [], charge = null, chomp = null, wasHeart = false, scrollText = 0, marquee, egg = null;
+  if (MOUSE) {
+    addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.moved = now; chomp = null; ptr.zone = zoneOf(e.target); });
+    addEventListener('scroll', () => { if (ptr.x < 0) return; ptr.moved = now; chomp = null; ptr.zone = zoneOf(document.elementFromPoint(ptr.x, ptr.y)); }, { passive: true });
+    const inert = e => e.button !== 0 || e.target.closest?.('a,button,.rail,footer');
+    addEventListener('pointerdown', e => { if (!inert(e)) charge = { x: e.clientX, y: e.clientY, t: now }; });
+    const release = () => {
+      if (!charge) return;
+      const p = Math.min((now - charge.t) / 2.2, 1);
+      waves.push({ x: charge.x, y: charge.y, t: now, pow: .35 + p * 2.1 });
+      dab(charge.x, charge.y, 1, BRUSH * (2.5 + p * 18)); shake = CALM ? 0 : .45 + p * 1.9; charge = null;
+    };
+    addEventListener('pointerup', release); addEventListener('pointercancel', () => { charge = null; });
+    addEventListener('dblclick', e => { if (!inert(e)) { waves.push({ x: e.clientX, y: e.clientY, t: now, pow: 2.8 }); shake = CALM ? 0 : 2.4; } });
+  }
+  /* hidden extra: type "lorem" anywhere */
+  let typed = '';
+  addEventListener('keydown', e => {
+    if (e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-5);
+    if (typed === 'lorem') { egg = { mask: textMask('LOREM', 12, 14, 500), until: now + 3.4 }; for (let i = 0; i < 10; i++) waves.push({ x: Math.random() * W, y: Math.random() * H, t: now, pow: .7 + Math.random() }); }
+  });
+
+  /* --- what the pointer heat turns into --- */
+  function trail(x, y, size, k) {
+    if (ptr.px < 0) { ptr.px = x; ptr.py = y; }
+    const n = clamp(Math.round(Math.hypot(x - ptr.px, y - ptr.py) / 7), 1, 48);
+    for (let i = 1; i <= n; i++) dab(ptr.px + (x - ptr.px) * i / n, ptr.py + (y - ptr.py) * i / n, .16 * (n > 1 ? 1 : k), size);
+  }
+  function arrow(x, y, a, k) {
+    const L = BRUSH * 8.5, dx = Math.cos(a), dy = Math.sin(a), pulse = fract(now * .9);
+    for (let i = 0; i <= 20; i++) { const f = i / 20; dab(x + dx * L * f, y + dy * L * f, (.5 + .46 * Math.exp(-(((f - pulse) * 3) ** 2))) * k, .95); }
+    for (const s of [-.62, .62]) for (let i = 0; i <= 8; i++) { const g = BRUSH * 3.4 * i / 8, b = a + Math.PI + s; dab(x + dx * L + Math.cos(b) * g, y + dy * L + Math.sin(b) * g, .72 * k, .95); }
+  }
+  function heartStamp(x, y) {
+    const bc = Math.round(x / CELL) - 7, br = Math.round(y / CELL) - 6;
+    for (const [hx, hy] of SPRITE_HEART) for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) { const c = bc + hx * 2 + a, r = br + hy * 2 + b; raise(c, r, .86 + .12 * Math.sin((c + r) * .6 - t * 6)); }
+  }
+  function chomper(k) {
+    const R = BRUSH * 3.4, gap = 34;
+    if (!chomp) chomp = { x: ptr.x, y: ptr.y, from: ptr.x, dir: ptr.x < W / 2 ? 1 : -1, age: 0 };
+    const c = chomp; c.age += k; c.x += c.dir * 2.6 * k;
+    if (c.x > W + R + 12 || c.x < -R - 12) { c.dir = Math.random() < .5 ? 1 : -1; c.x = c.from = c.dir > 0 ? -R : W + R; c.y = 70 + Math.random() * (H - 140); }
+    for (let i = 1; i < W / gap + 2; i++) { const px = c.from + c.dir * gap * i; if (c.dir * (px - c.x) > R * .7) raise(Math.round(px / CELL), Math.round(c.y / CELL), .72); }
+    const mouth = .05 + .6 * Math.abs(Math.sin(c.age * .16));
+    disc(c.x, c.y, R, (_, __, dx, dy) => Math.abs(Math.atan2(dy, dx * c.dir)) < mouth ? 0 : .72);
+  }
+  const centre = el => { const r = el.getBoundingClientRect(); return { r, x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+  function nearHead() {
+    let best = null, bd = 1e9;
+    for (const el of heads) { const { r, x, y } = centre(el); if (ptr.x < r.left - 150 || ptr.x > r.right + 150 || ptr.y < r.top - 150 || ptr.y > r.bottom + 150) continue; const d = Math.hypot(ptr.x - x, ptr.y - y); if (d < bd) { bd = d; best = { x, y }; } }
+    return best;
+  }
+  /* touch has no pointer, so scrolling drives one */
+  function autoPointer() {
+    const spans = el => { const r = el.getBoundingClientRect(); return r.top < H / 2 && r.bottom > H / 2; };
+    let x = W * (.5 + .33 * Math.sin(scrollY * .0026 + .6)), y = H * (.5 + .2 * Math.sin(scrollY * .0052)), head = null;
+    ptr.zone = spans(origin) ? 'heart' : spans(contact) || spans(footer) ? 'text' : '';
+    for (const el of heads) { const c = centre(el); if (c.y > H * .3 && c.y < H * .64) { head = c; const p = (H * .64 - c.y) / (H * .34); x = c.x + (p - .5) * W * .5; y = c.y - 104; ptr.zone = ''; } }
+    if (!head && !ptr.zone) { const two = $('.two').getBoundingClientRect(), p = (H / 2 - two.top) / two.height; if (p > 0 && p < 1) { const f = centre(faces[p < .5 ? 0 : 1].el); x = f.x; y = f.y; } }
+    if (ptr.x < 0) { ptr.x = x; ptr.y = y; }
+    ptr.x += (clamp(x, 8, W - 8) - ptr.x) * .11; ptr.y += (clamp(y, 8, H - 8) - ptr.y) * .11; ptr.moved = now;
+    return head;
+  }
+  function pointerHeat(k, heroBottom) {
+    const head = MOUSE ? (ptr.x < 0 ? null : nearHead()) : autoPointer();
+    if (ptr.x < 0) return;
+    const { x, y } = ptr, idle = CALM ? 0 : now - ptr.moved, heart = !head && ptr.zone === 'heart';
+    if (head) idle < 2.4 ? arrow(x, y, Math.atan2(head.y - y, head.x - x), k) : chomper(k);
+    else if (heart) {
+      if (!wasHeart) for (let i = 0; i < 16; i++) { const a = i / 16 * TAU, v = BRUSH * (.7 + Math.random() * .7); sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1 }); }
+      heartStamp(x, y);
+    } else {
+      const size = y > heroBottom ? BRUSH * .5 : BRUSH; let near = 0, face = null;
+      if (!ptr.zone) for (const f of faces) { const c = centre(f.el), p = 1 - Math.hypot(x - c.x, y - c.y) / (c.r.width * 1.9); if (p > near) { near = p; face = { ...c, heat: f.heat }; } }
+      if (face) {                                  /* the blob is pulled in and becomes the face's colour */
+        const e = ease(near), beat = Math.floor(t * 7);
+        if (e < .82) dab(x + (face.x - x) * e, y + (face.y - y) * e, .13 * k, BRUSH * (1 - .5 * e));
+        if (near > .16) disc(face.x, face.y, face.r.width * .46 * e, (c, r) => { const n = rnd2(c * 1.7, r * 1.1 + beat * 3.7); return n < .18 ? [.96, .72, .82][Math.floor(n / .06)] : face.heat; });
+      } else if (idle > 1.5 && !ptr.zone) chomper(k);
+      else trail(x, y, size, k);
+    }
+    wasHeart = heart; ptr.px = x; ptr.py = y;
+  }
+
+  /* --- ambient colour --- */
+  const ambient = (nx, ny) => {
+    nx += Math.sin(ny * 5 + t * .5 + SEED) * .05; ny += Math.cos(nx * 5 - t * .4) * .05;
+    return .5 + (Math.sin(nx * 5.6 + SEED * 1.3 + t * .3) * Math.cos(ny * 4.7 - SEED * .7 + t * .22) + Math.sin((nx * 1.4 + ny * 1.7) * 4.1 - SEED + t * .16)
+      + .5 * Math.sin(ny * 9 + SEED * 2.1 + nx * 3) + .28 * Math.sin(nx * 13 - SEED * 1.7)) / 5.1;
+  };
+  const islands = (nx, ny) => .5 + .5 * Math.sin(nx * 2.1 + t * .12 + SEED * .7) * Math.cos(ny * 1.8 - t * .09 + SEED * .3);
+
+  function frame(k, ms) {
+    now += ms / 1000; if (!CALM) t += ms / 1000; intro = CALM ? 1 : Math.min(1, intro + ms / 1600);
+    const heroBottom = hero.getBoundingClientRect().bottom, fade = Math.pow(MOUSE ? .878 : .85, k);
+    for (let i = 0; i < heat.length; i++) {
+      if (burn[i] > 0) { burn[i] -= .007 * k; heat[i] = burn[i] <= 0 ? 0 : burn[i] < .3 ? heat[i] * .88 : Math.max(heat[i] * .95, .9); }   /* shockwave embers below the hero */
+      else { heat[i] *= fade; if (heat[i] < .003) heat[i] = 0; }
+    }
+    pointerHeat(k, heroBottom);
+    sparks = sparks.filter(s => { s.x += s.vx * k; s.y += s.vy * k; s.vx *= .88; s.vy *= .88; s.life -= .06 * k; if (s.life > 0) dab(s.x, s.y, .45 + .45 * s.life, 1.6); return s.life > 0; });
+    if (charge) { const p = Math.min((now - charge.t) / 2.2, 1); dab(charge.x, charge.y, (.45 + p * .5) * k, BRUSH * (2 + p * 8)); if (!CALM) shake = Math.max(shake, .12 + p * .35); }
+    waves = waves.filter(w => now - w.t < 1.5);
+    for (const w of waves) {
+      const age = now - w.t, R = age * Math.hypot(W, H) * 1.7, sig = CELL * 5.5 * w.pow, amp = (1 - age / 1.5) * 1.2 * w.pow;
+      for (let r = 0, i = 0; r < rows; r++) for (let c = 0; c < cols; c++, i++) {
+        const d = Math.hypot((c + .5) * CELL - w.x, (r + .5) * CELL - w.y) - R; if (d > sig * 3 || d < -sig * 3) continue;
+        const g = amp * Math.exp(-d * d / (2 * sig * sig));
+        if (g > .02 && g > heat[i]) heat[i] = Math.min(g, 1.1);
+        if (g > .25 && burn[i] <= 0 && (r + .5) * CELL > heroBottom) burn[i] = .45 + rnd2(c, r) * .7;
+      }
+    }
+    const top = meta.getBoundingClientRect().top;       /* marquee above the contact copy */
+    if (marquee && top > -40 && top < H + 330) {
+      if (!CALM) scrollText += .14 * k;
+      const r0 = Math.round((top - (MOUSE ? 235 : 195)) / CELL) - 10, s = Math.floor(scrollText);
+      for (let c = 0; c < cols; c++) for (let y = 0; y < marquee.h; y++) if (marquee.on((s + c) % marquee.w, y)) raise(c, r0 + y, .84 + (MOUSE ? .14 : .05) * Math.sin((c + y) * .6 - t * 6));
+    }
+    if (egg) {
+      const m = egg.mask, sc = Math.min(W * .7 / m.w, H * .45 / m.h), ox = (W - m.w * sc) / 2, oy = (H - m.h * sc) / 2;
+      for (let r = Math.ceil(oy / CELL); r < (oy + m.h * sc) / CELL; r++) for (let c = Math.ceil(ox / CELL); c < (ox + m.w * sc) / CELL; c++) if (m.on(Math.min(m.w - 1, Math.floor((c * CELL - ox) / sc)), Math.min(m.h - 1, Math.floor((r * CELL - oy) / sc)))) raise(c, r, .8 + .18 * Math.sin((c + r) * .5 - t * 12));
+      if (now > egg.until) egg = null;
+    }
+    paint(heroBottom);
+  }
+  function paint(heroBottom) {
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.save();
+    if (shake > .01) { shake *= .9; ctx.translate((Math.random() - .5) * shake * 20, (Math.random() - .5) * shake * 20); }
+    const sy = MOUSE ? scrollY : 0, off = sy % CELL, first = Math.floor(sy / CELL);
+    ctx.strokeStyle = '#fafafa'; ctx.beginPath();
+    for (let x = .5; x <= W; x += CELL) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+    for (let y = .5 - off; y <= H; y += CELL) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+    ctx.stroke();
+    const base = heroBottom + sy, end = base * .55, span = Math.max(1, base * .18);
+    for (const b of bins) b.length = 0;
+    for (let dr = first; dr <= first + rows; dr++) {
+      const y = dr * CELL - sy, vr = Math.floor((y + CELL / 2) / CELL), live = vr >= 0 && vr < rows, deep = dr * CELL > end + span;
+      for (let c = 0; c < cols; c++) {
+        let v = live ? heat[vr * cols + c] * .9 : 0;
+        if (!deep) {                                     /* ragged fade-out toward the end of the hero */
+          const rag = Math.max(0, (Math.sin(c * .5 + SEED) + Math.sin(c * .21 - SEED * 1.3)) * .16 + rnd2(c >> 1, dr >> 2) * .6 + .15);
+          const cut = clamp((dr * CELL + rag * H * .14 - end) / span), nx = c * CELL / W, ny = dr * CELL / H;
+          if (cut < 1 && islands(nx, ny) > cut && rnd2(c * 1.7 + 11.3, dr * 1.3 + 5.1) < intro) v += ambient(nx, ny) + (rnd2(c, dr) - .5) * .12 + .045 * Math.sin(c * .6 + dr * .8 + t * 1.7);
+        }
+        if (v >= .3) bins[v >= .86 && v < 1.02 ? 4 : v >= .78 ? 3 : v >= .62 ? 2 : v >= .46 ? 1 : 0].push(c * CELL, y);
+      }
+    }
+    bins.forEach((b, i) => { ctx.fillStyle = COLORS[i]; for (let j = 0; j < b.length; j += 2) ctx.fillRect(b[j], b[j + 1], CELL - 1, CELL - 1); });
+    ctx.restore();
+  }
+  const makeMarquee = () => { marquee = textMask('lorem ipsum dolor sit amet     ', 18, 20); };
+  makeMarquee(); document.fonts?.load('400 18px "Host Grotesk"').then(makeMarquee, () => {});
+  let last = 0; const loop = ts => { const ms = Math.min(50, ts - last || 16); last = ts; frame(ms / 16.67, ms); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+})();
+
+/* ===== the two flow diagrams share one depth-buffered pixel canvas ===== */
+function flowCanvas(id, cell, reach, push, draw) {
+  const cv = $(id), steps = $$('.step', cv.closest('section')), glow = [1, 1, 1, 1], buf = new Map();
+  let ctx, W = 0, H = 0, active = -1, part = 0, want = 0, mx = 0, my = 0, clock = 0;
+  new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (r.width > 2) { W = r.width; H = r.height; ctx = fit(cv, W, H); } }).observe(cv);
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; want = 1; });
+  cv.addEventListener('pointerleave', () => { want = 0; });
+  steps.forEach((el, i) => {                       /* hovering a step lights its part of the flow */
+    el.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') active = i; });
+    el.addEventListener('pointerleave', () => { active = -1; });
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--lx', Math.round(clamp(e.clientX - r.left - 31, 0, r.width - 62) / 9) * 9 + 'px'); });
+  });
+  const plot = (x, y, depth, color, stage) => {
+    if (part > .01) { const R = reach * H, dx = x - mx, dy = y - my, d = Math.hypot(dx, dy) + .001; if (d < R) { const f = (1 - d / R) ** 2 * part * push * H; x += dx / d * f; y += dy / d * f; } }
+    const c = Math.floor(x / cell), r = Math.floor(y / cell); if (c < 0 || r < 0 || c * cell >= W || r * cell >= H) return;
+    const key = r * 4096 + c, old = buf.get(key); if (!old || depth > old[0]) buf.set(key, [depth, color, stage]);
+  };
+  whileVisible(cv, (k, ms) => {
+    if (!ctx) return;
+    if (!CALM) clock += ms; part += (want - part) * .09 * k;
+    for (let i = 0; i < 4; i++) glow[i] += ((active < 0 || active === i ? 1 : .16) - glow[i]) * .07 * k;
+    buf.clear(); draw(plot, W, H, clock); ctx.clearRect(0, 0, W, H);
+    for (const [key, [, color, stage]] of buf) { ctx.globalAlpha = clamp(glow[stage]); ctx.fillStyle = color; ctx.fillRect((key % 4096) * cell, (key >> 12) * cell, cell - 1, cell - 1); }
+  });
+}
+/* frayed blue strands resolving into a clean yellow helix */
+(() => {
+  const tintB = ramp('#ffffff', BLUE), tintY = ramp('#ffffff', YELLOW), turns = 3.2, N = 400;
+  flowCanvas('#helix', 9, .55, .42, (plot, W, H, ms) => {
+    const move = ms / 16.67 * .0013, radius = u => H * .42 * (.06 + .94 * Math.abs(2 * u - 1) ** 1.2);
+    const put = (u, z, y, R, tint, gain, bias) => { const d = clamp(.5 + .5 * z / Math.max(1, R)); plot(u * W + z * .34, H / 2 + y * .92, d - bias, tint[Math.round((.3 + gain * d) * 16)], Math.min(3, Math.floor(u * 4))); };
+    for (let s = 0; s < 2; s++) for (let i = 0; i < N; i++) {
+      const u = fract(i / N + move), mess = (1 - u) ** 1.05, R = radius(u);
+      const a = u * turns * TAU + s * Math.PI + (rnd(i * 3.1 + s * 40) - .5) * 2.9 * mess, r = R * (1 + (rnd(i * 7.7 + s * 9) - .5) * 1.9 * mess);
+      put(u, Math.cos(a) * r, Math.sin(a) * r, R, rnd(i * 2.3 + s * 70) < ease(u) ? tintY : tintB, .65, 0);
+    }
+    for (let j = 0; j < 25; j++) { const u = fract(j / 25 + move); if (u < .5) continue; const R = radius(u), a = u * turns * TAU; for (let w = -1; w <= 1; w += .24) put(u, Math.cos(a) * R * w, Math.sin(a) * R * w, R, tintY, .5, .01); }
+  });
+})();
+/* two clouds merge, become one output, then split into a large pass stream and a small fail stream */
+(() => {
+  const pass = ramp(YELLOW, NEON), fail = ramp(YELLOW, RED);
+  const dots = Array.from({ length: 4400 }, (_, i) => { const s = rnd(i * 1.7 + 3); return { u: rnd(i * 3.3 + 7), s, v: .55 + rnd(i * 5.1 + 2) * .9, second: rnd(s * 5.5) < .5, ok: rnd(s * 9.1) < .96, a: rnd(s * 3.1) - .5, b: rnd(s * 7.7) - .5, c: rnd(s * 61) - .5 }; });
+  const start = Math.random() * 4000;
+  flowCanvas('#stream', 8, .35, .3, (plot, W, H, ms) => {
+    const t = ms + start;
+    for (const p of dots) {
+      const x0 = p.second ? .28 : 0, x = x0 + fract(p.u + t * .00006 * p.v) * (1 - x0);
+      const open = 1 - ease((x - .02) / .55), mess = Math.max(0, 1 - x * 2) ** 1.2, tight = 1 - .22 * ease((x - .5) / .16);
+      const a = x * .85 * TAU + (p.second ? Math.PI : 0) + p.a * 3 * mess + Math.sin(t * .0016 + p.s * 30) * mess * 1.1;
+      const r = (H * .3 * (.28 + .72 * open) + H * .05) * (1 + p.b * 1.8 * mess), z = Math.cos(a) * r, j = t * .0022;
+      const puff = ease((x - .5) / .14) * (1 - ease((x - .8) / .08));
+      let y = H / 2 + (Math.sin(a) * r + (p.second ? 1 : -1) * H * .16 * open) * tight - H * .09 * ease((x - .4) / .3)
+        + (Math.cos(j * 1.1 + p.s * 27 + x * 5) * .055 + Math.sin(j * .7 + p.s * 51) * .04) * H * tight + (Math.sin(t * .0025 + p.s * 44) + p.c * 1.8) * H * .11 * puff;
+      const px = x * W + z * .3 * tight + (Math.sin(j + p.s * 40 + x * 7) * .007 + Math.sin(j * .5 + p.s * 13) * .005) * W;
+      let color = p.second ? BLUE : NAVY, stage = p.second ? 1 : 0;
+      if (x >= .58) { color = YELLOW; stage = 2; }
+      if (x > .74) { const q = (x - .74) / .26; y += (p.ok ? -1 : 1) * ease(q) * H * .42; color = (p.ok ? pass : fail)[Math.round(ease(q * 1.4) * 16)]; stage = 3; }
+      plot(px, y, z / (r + .001), color, stage);
+    }
+  });
+})();
+
+/* ===== generated placeholder artwork for the slides. Swap a <canvas data-art> for an <img> or <video> when real media exists ===== */
+(() => {
+  const w = 420, h = 350, BL = 14;
+  const fill = (c, col) => { c.fillStyle = col; c.fillRect(0, 0, w, h); };
+  const art = {
+    orbs(c, t, p) { fill(c, p[0]); for (let i = 1; i < 5; i++) { const x = w * (.5 + .38 * Math.sin(t * .35 * (1 + i * .12) + i * 2)), y = h * (.5 + .36 * Math.cos(t * .3 + i * 1.7)), R = 210 - i * 18, g = c.createRadialGradient(x, y, 0, x, y, R), k = p[i % (p.length - 1) + 1]; g.addColorStop(0, k); g.addColorStop(1, k + '00'); c.fillStyle = g; c.fillRect(0, 0, w, h); } },
+    arcs(c, t, p) { fill(c, p[0]); c.lineWidth = 15; for (let i = 0; i < 9; i++) { const a = t * (.25 + i * .05) * (i % 2 ? 1 : -1) + i; c.strokeStyle = p[1 + i % (p.length - 1)]; c.beginPath(); c.arc(w / 2, h / 2, 22 + i * 20, a, a + 2.2 + i * .32); c.stroke(); } },
+    quarter(c, t, p) { fill(c, p[0]); const s = 70; for (let y = 0; y < 5; y++) for (let x = 0; x < 6; x++) { const n = Math.floor(rnd2(x, y) * 4 + Math.floor(t * .5 + rnd2(y, x) * 6)) % 4, k = x + y * 6; c.save(); c.translate(x * s + s / 2, y * s + s / 2); c.rotate(n * Math.PI / 2); c.fillStyle = p[1 + k % (p.length - 1)]; c.beginPath(); c.moveTo(-s / 2, -s / 2); c.arc(-s / 2, -s / 2, s, 0, Math.PI / 2); c.fill(); if (k % 3 === 0) { c.fillStyle = p[0]; c.beginPath(); c.arc(-s / 2, -s / 2, s * .45, 0, Math.PI / 2); c.lineTo(-s / 2, -s / 2); c.fill(); } c.restore(); } },
+    ball(c, t, p) { fill(c, p[0]); c.fillStyle = p[1]; const a = t * .4, N = 900; for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), q = i * 2.39996 + a, z = Math.sin(q) * r; if (z < -.1) continue; const lit = clamp(.35 + .5 * z - .35 * y + .3 * Math.cos(q) * r), s = 1 + lit * 6; c.fillStyle = p[lit > .8 ? 2 : 1]; c.fillRect(w / 2 + Math.cos(q) * r * 135 - s / 2, h / 2 + y * 135 - s / 2, s, s); } },
+    lines(c, t, p) { fill(c, p[0]); c.lineWidth = 7; for (let i = 0; i < 26; i++) { c.strokeStyle = p[1 + Math.floor(i / 5) % (p.length - 1)]; c.beginPath(); for (let x = -10; x <= w + 10; x += 10) c.lineTo(x, i * 15 - 10 + 34 * Math.sin(x * .013 + t * .6 + i * .13) * Math.sin(x * .006 + i * .08)); c.stroke(); } },
+    dither(c, t, p) { fill(c, p[0]); for (let y = 0; y < 50; y++) for (let x = 0; x < 60; x++) { const v = .5 + .5 * Math.sin(x * .11 + t * .7 + 2 * Math.sin(y * .09 + t * .3)) * Math.cos(y * .13 - t * .4), b = ((x & 1) * 2 + (y & 1) * 3 + (x & 2) + (y & 2) * .5) / 8.5; if (v > b) { c.fillStyle = p[v > .82 ? 2 : 1]; c.fillRect(x * 7, y * 7, 6, 6); } } },
+    cubes(c, t, p) { fill(c, p[0]); const s = 38, dx = s * .866; const quad = (k, q) => { c.fillStyle = k; c.beginPath(); q.forEach(a => c.lineTo(...a)); c.fill(); }; for (let r = -1; r < 8; r++) for (let i = -1; i < 8; i++) { const x = (i + (r & 1) / 2) * dx * 2, z = 16 * Math.sin(t * 1.1 + i * .9 + r * .7), y = r * s * 1.5 + z; quad(p[1], [[x, y - s], [x + dx, y - s / 2], [x, y], [x - dx, y - s / 2]]); quad(p[2], [[x - dx, y - s / 2], [x, y], [x, y + s * 1.4], [x - dx, y + s * .9]]); quad(p[3], [[x + dx, y - s / 2], [x, y], [x, y + s * 1.4], [x + dx, y + s * .9]]); } }
+  };
+  const PLAN = [['orbs', '#e0492a', '#f5c518', '#7a1020', '#ff9d5c'], ['ball', '#a9c3c8', '#1c4a45', '#ffffff'], ['quarter', '#fbfbd0', '#6c4cf1', '#f5c518', '#ff8fc7', INK],
+    ['cubes', '#1a1a1d', '#c9c9ce', '#55555c', '#2c2c31'], ['lines', '#e9e6f5', BLUE, '#2f9e6b', '#6c4cf1'], ['arcs', '#f4f4f2', INK, '#b9b9b4', RED], ['orbs', '#0b1030', '#3b5bd9', '#6c4cf1', '#17215c'],
+    ['dither', '#d9d4c8', '#7b6f5b', '#2b2620'], ['quarter', '#f3ece2', '#c96f4a', '#234a3c', '#e8c9a0'],
+    ['lines', '#e4e3de', '#0f5fd6', '#c7c5bd', '#ffffff'], ['orbs', '#1746a8', '#cfe4ff', '#6fa3f5', '#0f3b98'], ['ball', '#07060f', '#8a8798', NEON], ['dither', '#f2f1e6', '#f0a19a', RED]];
+  $$('canvas[data-art]').forEach(cv => {
+    const [name, ...pal] = PLAN[cv.dataset.art], slide = cv.closest('.slide'), small = document.createElement('canvas');
+    small.width = w / BL; small.height = h / BL; const sc = small.getContext('2d');
+    let c = null, t = 5 + cv.dataset.art * 3.7, skip = 0, hover = false;
+    slide.addEventListener('pointerenter', () => { hover = MOUSE; }); slide.addEventListener('pointerleave', () => { hover = false; });
+    whileVisible(cv, (_, ms) => {
+      if (c && CALM && !hover) return;
+      t += CALM ? 0 : ms / 1000; if (c && (skip ^= 1)) return;                    /* half frame rate is plenty here */
+      c ||= fit(cv, w, h); art[name](c, t, pal);
+      if (hover) {                                                               /* the artwork crumbles into its own pixels at the corners */
+        sc.drawImage(cv, 0, 0, small.width, small.height); c.imageSmoothingEnabled = false;
+        const beat = CALM ? 0 : Math.floor(t * 11), C = small.width, R = small.height;
+        for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) { const p = 1 - Math.hypot(Math.min(x, C - 1 - x), Math.min(y, R - 1 - y)) / (R * .62); if (p > 0 && rnd(x * 12.9 + y * 78.2 + beat * 3.1) < p * p) c.drawImage(small, x, y, 1, 1, x * BL, y * BL, BL - 1, BL - 1); }
+      }
+    }, '80px');
+  });
+})();
+
+/* ===== carousels: drag with momentum, rubber-band ends, arrows, trackpad, keyboard ===== */
+$$('[data-rail]').forEach(rail => {
+  const track = rail.firstElementChild, slides = [...track.children];
+  let x = 0, v = 0, min = 0, step = 448, goal = null, raf = 0, drag = null, moved = false;
+  const arrow = (cls, label, d, dir) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = `arrow px ${cls}`; b.setAttribute('aria-label', label);
+    b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+    b.addEventListener('pointerdown', e => e.stopPropagation()); b.addEventListener('click', () => { goal = snap((goal ?? x) + dir * step); run(); }); rail.append(b); return b;
+  };
+  const prev = arrow('prev', 'Previous slides', 'M19 12H5m6 6-6-6 6-6', 1), next = arrow('next', 'Next slides', 'M5 12h14m-6-6 6 6-6 6', -1);
+  const snap = p => clamp(Math.round(p / step) * step, min, 0);
+  const apply = () => { track.style.transform = `translate3d(${x}px,0,0)`; prev.disabled = x >= -.5; next.disabled = x <= min + .5; };
+  const measure = () => { min = Math.min(0, rail.clientWidth - track.scrollWidth); step = slides[1].offsetLeft - slides[0].offsetLeft; x = clamp(x, min, 0); apply(); };
+  const run = () => { raf ||= requestAnimationFrame(tick); };
+  function tick() {
+    raf = 0; if (drag) return;
+    if (goal !== null) { x += CALM ? goal - x : (goal - x) * .18; if (Math.abs(goal - x) < .3) { x = goal; goal = null; } else run(); return apply(); }
+    x += v; v *= .94; const edge = clamp(x, min, 0); if (edge !== x) { x += (edge - x) * .18; v *= .5; }
+    if (Math.abs(v) > .06 || Math.abs(edge - x) > .5) run(); else x = edge; apply();
+  }
+  rail.addEventListener('pointerdown', e => { if (e.button) return; drag = { id: e.pointerId, from: e.clientX, x: e.clientX, t: e.timeStamp }; moved = false; v = 0; goal = null; });
+  rail.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!moved && Math.abs(e.clientX - drag.from) > 5) { moved = true; rail.setPointerCapture(drag.id); rail.classList.add('drag'); }
+    if (!moved) return;
+    const dx = e.clientX - drag.x; x += x > 0 || x < min ? dx * .35 : dx; v = dx / Math.max(1, e.timeStamp - drag.t) * 16; drag.x = e.clientX; drag.t = e.timeStamp; apply();
+  });
+  const end = e => { if (!drag || e.pointerId !== drag.id) return; if (e.timeStamp - drag.t > 80) v = 0; drag = null; rail.classList.remove('drag'); if (!MOUSE && moved) { goal = snap(x + v * 8); v = 0; } run(); };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  rail.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  rail.addEventListener('dragstart', e => e.preventDefault());
+  rail.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); v = 0; goal = null; x = clamp(x - e.deltaX, min, 0); apply(); }, { passive: false });
+  track.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible')) return; rail.scrollLeft = 0; goal = clamp(-slides.indexOf(e.target.closest('.slide')) * step, min, 0); run(); });
+  new ResizeObserver(measure).observe(rail); document.fonts?.ready.then(measure);
+});
+
+/* ===== faces: look at the pointer, blink, react on hover ===== */
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const block = (g, x, y, color = INK) => { const r = document.createElementNS(NS, 'rect'); for (const [k, v] of Object.entries({ x: x * 12, y: y * 12, width: 12, height: 12, fill: color })) r.setAttribute(k, v); g.append(r); return r; };
+  let mx = -1, my = -1; addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  $$('.face').forEach(svg => {
+    const g = document.createElementNS(NS, 'g'), sad = svg.dataset.mood === 'sad'; svg.append(g);
+    const eyes = [block(g, 4, 5), block(g, 8, 5)];
+    (sad ? [[5, 7], [6, 7], [7, 7], [4, 8], [8, 8]] : [[4, 7], [8, 7], [5, 8], [6, 8], [7, 8]]).forEach(p => block(g, ...p));
+    const blush = sad ? [block(g, 3, 7, RED), block(g, 9, 7, RED)] : []; blush.forEach(b => b.setAttribute('opacity', 0));
+    let x = 0, y = 0, shy = false, busy = false;
+    const lid = shut => eyes.forEach(e => { e.setAttribute('height', shut ? 2 : 12); e.setAttribute('y', shut ? 65 : 60); });
+    if (!CALM) (function blink() { setTimeout(() => { lid(true); setTimeout(() => lid(false), 110); blink(); }, 2200 + Math.random() * 4200); })();
+    if (!MOUSE) return;
+    whileVisible(svg, k => {
+      if (mx < 0) return; const r = svg.getBoundingClientRect(), dx = mx - r.left - r.width / 2, dy = my - r.top - r.height / 2, d = Math.hypot(dx, dy) || 1, m = shy ? -7 : Math.min(1, d / 420) * 5.5;
+      x += (dx / d * m - x) * .15 * k; y += (dy / d * m + (shy ? 2.5 : 0) - y) * .15 * k; g.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)})`);
+    });
+    const setShy = on => { shy = on; svg.classList.toggle('shy', on); blush.forEach(b => b.setAttribute('opacity', on ? .5 : 0)); };
+    svg.addEventListener('pointerenter', () => {
+      if (sad) return setShy(true); if (busy || CALM) return; busy = true; svg.classList.add('jump'); setTimeout(() => { busy = false; svg.classList.remove('jump'); }, 640);
+      for (let i = 0; i < 4; i++) setTimeout(() => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 84 72'); s.setAttribute('class', 'heart'); s.style.left = 38 + Math.random() * 24 + '%'; SPRITE_HEART.forEach(p => block(s, ...p, RED)); svg.parentNode.append(s); setTimeout(() => s.remove(), 1000); }, i * 90);
+    });
+    svg.addEventListener('pointerleave', () => sad && setShy(false));
+  });
+})();
+
+/* ===== buttons: random pixels flicker behind the label on hover ===== */
+$$('.btn').forEach(b => {
+  const label = document.createElement('span'), fx = document.createElement('canvas'); label.className = 'lbl'; label.append(...b.childNodes); fx.className = 'fx'; b.append(fx, label);
+  if (!MOUSE || CALM) return; let timer = 0;
+  const draw = () => { const w = b.offsetWidth, h = b.offsetHeight, c = fit(fx, w, h); for (let y = 0; y < h; y += CELL) for (let x = 0; x < w; x += CELL) if (Math.random() < .14) { c.fillStyle = [NEON, YELLOW, RED, INK][Math.random() * 4 | 0]; c.fillRect(x, y, CELL, CELL); } };
+  b.addEventListener('pointerenter', () => { clearInterval(timer); draw(); timer = setInterval(draw, 130); });
+  b.addEventListener('pointerleave', () => { clearInterval(timer); fx.width = 0; });
+});
+
+/* ===== footer: a skyline that builds itself, and a block game across the full width ===== */
+(() => {
+  const footer = $('#footer'), cv = $('#blocks'), hud = $('.hud', footer), scoreEl = $('.score', footer), playBtn = $('.play', footer);
+  const PAL = [NAVY, BLUE, YELLOW, RED, NEON], SHAPES = ['1111', '11/11', '010/111', '011/110', '110/011', '100/111', '001/111'].map(s => s.split('/').map(r => [...r].map(Number)));
+  let ctx, W, H, cols, rows, grid, mode = 'idle', falling = [], over = false, score = 0, wait = 0, gone = 0, acc = 0;
+  const pick = n => Math.random() * n | 0;
+  const cells = (p, fn) => p.m.forEach((row, y) => row.forEach((on, x) => on && fn(p.x + x, p.y + y)));
+  const blocked = (m, x, y) => { let hit = false; cells({ m, x, y }, (c, r) => { if (c < 0 || c >= cols || r >= rows || (r >= 0 && grid[r * cols + c])) hit = true; }); return hit; };
+  const settle = p => cells(p, (c, r) => { if (r >= 0 && r < rows) grid[r * cols + c] = p.c + 1; });
+  const spawn = () => {
+    const m = SHAPES[pick(7)], c = pick(5);
+    for (let i = 0; i < 8; i++) { const x = pick(cols - m[0].length + 1); if (!blocked(m, x, 0)) { falling.push({ m, c, x, y: -m.length }); return; } }
+    if (mode === 'play') finish();                 /* no room left at the top */
+  };
+  const skyline = () => { grid.fill(0); for (let c = 0; c < cols; c++) if (Math.random() > .3) for (let n = 1 + pick(rows * .58), r = rows - n; r < rows; r++) grid[r * cols + c] = 1 + pick(5); };
+  function resize() {
+    const r = cv.getBoundingClientRect(), nc = Math.ceil(r.width / CELL), nr = Math.floor(r.height / CELL); if (r.width < 2) return;
+    W = r.width; H = r.height; ctx = fit(cv, W, H);
+    if (nc !== cols || nr !== rows) { cols = nc; rows = nr; grid = new Uint8Array(cols * rows); falling = []; if (mode === 'idle') skyline(); }
+    paint();
+  }
+  function paint() {
+    ctx.clearRect(0, 0, W, H); const flick = Math.floor(gone * 30);
+    const put = (c, r, k) => { ctx.fillStyle = PAL[k]; ctx.fillRect(c * CELL, r * CELL, CELL - 1, CELL - 1); };
+    for (let r = 0, i = 0; r < rows; r++) for (let c = 0; c < cols; c++, i++) if (grid[i] && !(gone && rnd2(c + flick, r) < gone)) put(c, r, grid[i] - 1);
+    if (!gone) for (const p of falling) cells(p, (c, r) => r >= 0 && put(c, r, p.c));
+  }
+  const setScore = n => { score = n; scoreEl.textContent = String(n).padStart(6, '0'); };
+  const finish = () => { over = true; hud.classList.add('isover'); $('.again', hud).focus({ preventScroll: true }); };
+  function land(p) { settle(p); if (mode === 'play') { setScore(score + 10); if (p.y <= 0) finish(); } }
+  function sweep() { let n = 0; for (let r = rows - 1; r >= 0; r--) if (grid.subarray(r * cols, (r + 1) * cols).every(Boolean)) { grid.copyWithin(cols, 0, r * cols); grid.fill(0, 0, cols); n++; r++; } if (n) setScore(score + [0, 100, 300, 600, 1000][Math.min(4, n)]); }
+  function drop() { falling = falling.filter(p => { if (blocked(p.m, p.x, p.y + 1)) { land(p); return false; } p.y++; return true; }); }
+  const act = {
+    left: () => falling.forEach(p => blocked(p.m, p.x - 1, p.y) || p.x--), right: () => falling.forEach(p => blocked(p.m, p.x + 1, p.y) || p.x++),
+    down: () => falling.forEach(p => blocked(p.m, p.x, p.y + 1) || p.y++),
+    rotate: () => falling.forEach(p => { const m = p.m[0].map((_, i) => p.m.map(r => r[i]).reverse()), k = [0, -1, 1, -2, 2].find(d => !blocked(m, p.x + d, p.y)); if (k !== undefined) { p.m = m; p.x += k; } }),
+    drop: () => { falling.forEach(p => { while (!blocked(p.m, p.x, p.y + 1)) p.y++; land(p); }); falling = []; sweep(); }
+  };
+  const command = k => { if (mode === 'play' && !over) { act[k](); paint(); } };
+  function begin() { mode = 'play'; over = false; hud.classList.remove('isover'); gone = 0; acc = 0; wait = 0; resize(); grid.fill(0); falling = []; setScore(0); spawn(); spawn(); paint(); $('.close', hud).focus({ preventScroll: true }); }
+  function open() { if (mode === 'idle') { mode = 'leave'; gone = CALM ? 1 : .001; } }
+  function close() { const had = footer.contains(document.activeElement); mode = 'idle'; over = false; gone = 0; falling = []; hud.classList.remove('isover'); footer.classList.remove('playing'); if (had) playBtn.focus({ preventScroll: true }); }
+  function expand() {
+    mode = 'open'; footer.classList.add('playing'); const from = scrollY, t0 = performance.now();
+    (function glide(ts) { const p = clamp((ts - t0) / 560), to = document.documentElement.scrollHeight - innerHeight; scrollTo({ top: from + (to - from) * (1 - (1 - p) ** 3), behavior: 'instant' }); if (p < 1 && mode === 'open') requestAnimationFrame(glide); })(t0);
+    setTimeout(() => mode === 'open' && begin(), 600);
+  }
+  new ResizeObserver(resize).observe(cv); resize();
+  whileVisible(footer, (k, ms) => {
+    if (mode === 'leave') { gone += .06 * k; paint(); if (gone >= 1) expand(); return; }
+    acc += ms;
+    if (mode === 'idle' && !CALM && acc > 83) { acc = 0; if (!falling.length) spawn(); drop(); if (grid.subarray(0, cols * 2).some(Boolean)) skyline(); paint(); }
+    if (mode === 'play' && !over && acc > 300) { acc = 0; drop(); if (--wait <= 0) { if (falling.length < Math.max(2, Math.round(cols / 38))) spawn(); wait = 1 + pick(4); } sweep(); paint(); }
+  });
+  footer.addEventListener('click', e => { const key = e.target.closest('[data-k]'); if (key) command(key.dataset.k); else if (e.target.closest('.close')) close(); else if (e.target.closest('.again')) begin(); else open(); });
+  addEventListener('keydown', e => {
+    if (mode !== 'play') return; if (e.key === 'Escape') return close(); if (over) return;
+    const k = { ArrowLeft: 'left', ArrowRight: 'right', ArrowDown: 'down', ArrowUp: 'rotate', ' ': 'drop' }[e.key];
+    if (!k || (e.key === ' ' && e.target.closest?.('button:not(.close)'))) return; e.preventDefault(); command(k);
+  });
+  addEventListener('keyup', e => { if (mode === 'play' && !over && e.key === ' ' && e.target.closest?.('.close')) e.preventDefault(); });   /* space drops blocks, it must not press Close */
+  /* small piece cycling inside the button */
+  const mini = $('#teaser'), mc = fit(mini, 20, 16); mini.style.cssText = 'width:20px;height:16px'; let n = 0;
+  const show = () => { const m = SHAPES[n % 7], ox = (20 - m[0].length * 4) / 2, oy = (16 - m.length * 4) / 2; mc.clearRect(0, 0, 20, 16); mc.fillStyle = PAL[1 + n % 4]; m.forEach((r, y) => r.forEach((on, x) => on && mc.fillRect(ox + x * 4, oy + y * 4, 3, 3))); n++; };
+  show(); if (!CALM) setInterval(show, 520);
+})();
+
+/* ===== page: reveals, intro lines, top link, logo spin, smooth wheel, placeholder links ===== */
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1, rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach(el => { const i = [...el.parentNode.children].filter(n => n.classList.contains('reveal')).indexOf(el); el.style.setProperty('--rd', i * .12 + 's'); io.observe(el); });
+
+  const lead = $('.lead'), text = lead.textContent;
+  const split = () => {
+    lead.textContent = ''; const words = text.split(' ').map(w => { const s = document.createElement('span'); s.textContent = w; lead.append(s, ' '); return s; }), lines = []; let top = null;
+    words.forEach(s => { if (top === null || Math.abs(s.offsetTop - top) > 2) { lines.push([]); top = s.offsetTop; } lines[lines.length - 1].push(s.textContent); });
+    lead.replaceChildren(...lines.flatMap((l, i) => { const o = document.createElement('span'), n = document.createElement('span'); o.className = 'ln'; n.textContent = l.join(' '); n.style.transitionDelay = i * .1 + 's'; o.append(n); return [o, ' ']; }));
+    lead.classList.add('ready');
+  };
+  const ready = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
+  ready.then(() => { split(); let w = lead.clientWidth; new IntersectionObserver(es => es.some(e => e.isIntersecting) && requestAnimationFrame(() => lead.classList.add('in'))).observe(lead); addEventListener('resize', () => { if (lead.clientWidth !== w) { w = lead.clientWidth; split(); } }); });
+
+  const link = $('#toplink'), hero = $('#hero'), sync = () => link.classList.toggle('show', scrollY > hero.offsetHeight * .55); addEventListener('scroll', sync, { passive: true }); sync();
+  if (!CALM) setInterval(() => { const m = $('#mark'); m.classList.add('spin'); setTimeout(() => m.classList.remove('spin'), 860); }, 10000);
+  addEventListener('click', e => { if (e.target.closest?.('[data-placeholder]')) e.preventDefault(); });
+
+  if (MOUSE && !CALM) {
+    let goal = 0, cur = 0, raf = 0;
+    const run = () => { cur += (goal - cur) * .18; const done = Math.abs(goal - cur) < .4; if (done) cur = goal; scrollTo({ top: cur, behavior: 'instant' }); raf = done ? 0 : requestAnimationFrame(run); };
+    addEventListener('wheel', e => { if (e.ctrlKey || e.defaultPrevented) return; e.preventDefault(); if (!raf) goal = cur = scrollY; goal = clamp(goal + e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1), 0, document.documentElement.scrollHeight - innerHeight); raf ||= requestAnimationFrame(run); }, { passive: false });
+    for (const ev of ['keydown', 'pointerdown']) addEventListener(ev, () => { cancelAnimationFrame(raf); raf = 0; });
+  }
+})();
+})();
+</script>
+</body>
+</html>
